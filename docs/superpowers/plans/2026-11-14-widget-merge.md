@@ -57,16 +57,17 @@ Expected: `Added dir 'widget'`, kết thúc bằng merge commit `Merge commit '<
 
 Run:
 ```bash
-git log --oneline -- widget | wc -l
+git rev-list --count HEAD^2
 ls widget/api widget/src widget/test widget/public widget/server.js widget/package.json widget/vercel.json
 ```
-Expected: số commit ≥ 8; các thư mục/file đều tồn tại.
+Expected: `13` (khớp số commit của repo cũ); các thư mục/file đều tồn tại.
+Lưu ý: `git log -- widget` chỉ trả `1` vì subtree merge giữ history ở parent thứ 2, không viết lại path.
 
 - [ ] **Step 4: Kiểm tra không có secret trong cây làm việc và history**
 
 Run:
 ```bash
-git ls-files widget | grep -x 'widget/\.env' || echo "OK: no tracked .env"
+test -z "$(git ls-files widget/.env)" && echo "OK: no tracked .env"
 git log --all --oneline -- widget/.env | wc -l
 ```
 Expected: `OK: no tracked .env`; số commit chứa `.env` = `0`.

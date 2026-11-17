@@ -32,3 +32,6 @@ GITHUB-README.md
 
 # Scratch & Handoffs
 .scratch/
+
+# npm lockfile: Vercel build dùng yarn.lock
+package-lock.json

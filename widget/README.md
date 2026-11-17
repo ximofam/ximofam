@@ -1,6 +1,6 @@
 # Widget cho profile GitHub
 
-Bốn endpoint SVG/JSON phục vụ README profile. App chạy trên Vercel, source nằm trong `widget/` của repo `ximofam/ximofam`. README ở root nhúng `/clock`, `/spotify`, `/top-tracks`; `/quote` được `scripts/generate_quote.js` gọi hằng ngày để chèn quote vào README.
+Bốn endpoint SVG/JSON phục vụ README profile. App chạy trên Vercel, source nằm trong `widget/` của repo `ximofam/ximofam`. README ở root nhúng `/clock`, `/spotify`, `/top-tracks`; `/quote` được `scripts/generate_quote.js` (ở root repo, không phải `widget/scripts/`) gọi hằng ngày để chèn quote vào README.
 
 Base URL: `https://my-github-widget.vercel.app`
 
@@ -21,10 +21,10 @@ Base URL: `https://my-github-widget.vercel.app`
 | `theme` | `dark`, `light`, `matrix`, `cyberpunk`, `transparent` | `dark` |
 | `format` | `24`, `12`, `json` | `24` |
 | `scale` | Số thực | `1` |
-| `width` | Pixel | `280` |
-| `height` | Pixel | `85` |
+| `width` | Pixel | `280` × `scale` |
+| `height` | Pixel | `85` × `scale` |
 
-Ví dụ: `.../clock?theme=matrix&tz=Asia/Ho_Chi_Minh&scale=1.2`
+Ví dụ: `https://my-github-widget.vercel.app/clock?theme=matrix&tz=Asia/Ho_Chi_Minh&scale=1.2`
 
 `format=json` trả về `timestamp`, `iso`, `hours`, `minutes`, `seconds`, `period`, `dateStr`, `timezone`.
 
@@ -46,13 +46,13 @@ Ví dụ: `.../clock?theme=matrix&tz=Asia/Ho_Chi_Minh&scale=1.2`
 | `theme` | `dark`, `light` | `dark` |
 | `format` | `json` để trả dữ liệu thô | – |
 
-Ví dụ: `.../top-tracks?range=long_term&count=4`
+Ví dụ: `https://my-github-widget.vercel.app/top-tracks?range=long_term&count=4`
 
 ### `/quote`
 
 | Tham số | Giá trị | Mặc định |
 | :--- | :--- | :--- |
-| `topic` | `coding`, `life`, `motivation`, `humor`, `auto` | `coding` (hoặc `auto` khi có `status`) |
+| `topic` (alias `category`) | `coding`, `life`, `motivation`, `humor`, `auto` | `coding` (hoặc `auto` khi có `status`) |
 | `status` | Văn bản tự do | – |
 | `lang` | `en`, `vi` | `en`; tự nhận `vi` nếu `status` có dấu tiếng Việt |
 | `tone` | `inspirational`, `philosophical`, `humorous`, `sarcastic`, `auto` | `inspirational` (hoặc `auto` khi có `status`) |
@@ -72,7 +72,7 @@ Ví dụ: `GET https://my-github-widget.vercel.app/quote?status=tired&lang=vi&to
 }
 ```
 
-Không có API key nào → `"model": "offline-fallback"`.
+Không có API key nào, hoặc provider gọi/lỗi parse → `"model": "offline-fallback"`.
 
 ## Chạy local
 
@@ -121,7 +121,9 @@ Thứ tự chọn provider: `LLM_PROVIDER` → Gemini → Groq → Claude → Op
 
 Khai báo biến môi trường ở **Project Settings → Environment Variables**. `vercel.json` rewrite `/clock`, `/quote`, `/spotify`, `/top-tracks` về các handler trong `api/`.
 
-`vercel.json` cũng đặt `ignoreCommand`: chỉ build khi có thay đổi trong `widget/`. Commit chỉ sửa README ở root (daily quote, WakaTime) sẽ được bỏ qua, không deploy lại.
+`vercel.json` đặt `ignoreCommand`: chỉ build khi commit có thay đổi trong `widget/`; commit chỉ sửa README ở root (daily quote, WakaTime) bị bỏ qua, không deploy lại. Mọi trường hợp không chắc chắn (deploy đầu tiên của branch, thiếu `VERCEL_GIT_PREVIOUS_SHA`, hoặc commit trước nằm ngoài shallow clone depth 10) đều dẫn tới build, không dẫn tới bỏ sót.
+
+Đổi biến môi trường phải tạo deployment mới: Vercel chỉ áp env cho deployment mới. Khi Redeploy cùng commit, **bỏ tick "Use project's Ignore Build Step"** (mặc định đang tick) — nếu tick, không có diff trong `widget/` nên build bị huỷ và production vẫn chạy token/key cũ. Cách khác: push một commit có thay đổi trong `widget/`.
 
 ## Cấu trúc
 
@@ -138,6 +140,6 @@ vercel.json   rewrite route
 
 ## Ghi chú
 
-- `/clock`, `/spotify`, `/quote` trả `no-cache`; `/top-tracks` cache 1 giờ.
+- `/clock`, `/spotify`, `/quote` trả `no-cache`. `/top-tracks` gửi `public, max-age=0, s-maxage=3600, stale-while-revalidate=7200, must-revalidate`: chỉ CDN cache 1 giờ (có thể trả bản cũ thêm 2 giờ), trình duyệt không cache; `format=json` và nhánh lỗi trả `no-store`.
 - Đồng hồ tự nhảy giây bằng CSS animation, không cần JavaScript phía client.
 - Card Spotify chỉ có 2 theme `dark`/`light`; clock có 5 theme.
