@@ -58,7 +58,7 @@
 ### ⏱️ WakaTime Stats
 
 <!--START_SECTION:waka-->
-![Code Time](https://img.shields.io/badge/Code%20Time-157%20hrs%2032%20mins-blue?style=flat)
+![Code Time](https://img.shields.io/badge/Code%20Time-160%20hrs%2049%20mins-blue?style=flat)
 
 📊 **This Week I Spent My Time On**
 
@@ -66,18 +66,18 @@
 🕑 Time Zone: Asia/Ho_Chi_Minh
 
 💬 Programming Languages:
-Markdown                 10 hrs 21 mins     ██████████░░░░░░░░░░░░░░░  40.77 %
-Go                       4 hrs 17 mins      ████░░░░░░░░░░░░░░░░░░░░░  16.87 %
-Bash                     3 hrs 56 mins      ████░░░░░░░░░░░░░░░░░░░░░  15.54 %
-Python                   2 hrs 13 mins      ██░░░░░░░░░░░░░░░░░░░░░░░   8.80 %
-TeX                      1 hr 39 mins       ██░░░░░░░░░░░░░░░░░░░░░░░   6.54 %
+Markdown                 11 hrs 25 mins     ██████████░░░░░░░░░░░░░░░  40.67 %
+Bash                     4 hrs 24 mins      ████░░░░░░░░░░░░░░░░░░░░░  15.67 %
+Go                       4 hrs 17 mins      ████░░░░░░░░░░░░░░░░░░░░░  15.25 %
+Python                   3 hrs 37 mins      ███░░░░░░░░░░░░░░░░░░░░░░  12.90 %
+Other                    53 mins            █░░░░░░░░░░░░░░░░░░░░░░░░   3.16 %
 
 💻 Operating System:
-Linux                    25 hrs 23 mins     █████████████████████████ 100.00 %
+Linux                    28 hrs 5 mins      █████████████████████████ 100.00 %
 
 ```
 
-Last Updated on 28/11/2026 06:29:47 UTC
+Last Updated on 29/11/2026 05:49:55 UTC
 <!--END_SECTION:waka-->
 
 ---
