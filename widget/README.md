@@ -121,7 +121,7 @@ Thứ tự chọn provider: `LLM_PROVIDER` → Gemini → Groq → Claude → Op
 
 Khai báo biến môi trường ở **Project Settings → Environment Variables**. `vercel.json` rewrite `/clock`, `/quote`, `/spotify`, `/top-tracks` về các handler trong `api/`.
 
-`vercel.json` đặt `ignoreCommand`: chỉ build khi commit có thay đổi trong `widget/`; commit chỉ sửa README ở root (daily quote, WakaTime) bị bỏ qua, không deploy lại. Mọi trường hợp không chắc chắn (deploy đầu tiên của branch, thiếu `VERCEL_GIT_PREVIOUS_SHA`, hoặc commit trước nằm ngoài shallow clone depth 10) đều dẫn tới build, không dẫn tới bỏ sót.
+`vercel.json` đặt `ignoreCommand` chạy `scripts/ignore-build.sh`: chỉ build khi commit có thay đổi trong `widget/`; commit chỉ sửa README ở root (daily quote, WakaTime) bị bỏ qua, không deploy lại. Lệnh so sánh với `VERCEL_GIT_PREVIOUS_SHA`; nếu SHA đó đã rơi ra ngoài shallow clone depth 10 (do nhiều commit README bị skip), lệnh so với commit cũ nhất còn trong clone thay vì lỗi `bad object`. Deploy đầu tiên của branch hoặc khi không xác định được mốc so sánh đều build (exit 1); mọi lỗi git cũng quy về exit 1 để Vercel không báo build error.
 
 Đổi biến môi trường phải tạo deployment mới: Vercel chỉ áp env cho deployment mới. Khi Redeploy cùng commit, **bỏ tick "Use project's Ignore Build Step"** (mặc định đang tick) — nếu tick, không có diff trong `widget/` nên build bị huỷ và production vẫn chạy token/key cũ. Cách khác: push một commit có thay đổi trong `widget/`.
 
@@ -132,7 +132,7 @@ api/          handler cho 4 route
 api/lib/      render SVG, Spotify client, LLM quote
 src/          Vite React app (UI mặc định)
 server.js     server local + trang preview
-scripts/      get-refresh-token.js
+scripts/      get-refresh-token.js, ignore-build.sh
 docs/         offline_quotes.json
 test/         test bằng node:test
 vercel.json   rewrite route

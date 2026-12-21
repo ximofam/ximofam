@@ -1,5 +1,5 @@
 {
-  "ignoreCommand": "git diff --quiet ${VERCEL_GIT_PREVIOUS_SHA:-HEAD^} HEAD -- .",
+  "ignoreCommand": "sh scripts/ignore-build.sh",
   "rewrites": [
     { "source": "/clock", "destination": "/api/clock" },
     { "source": "/quote", "destination": "/api/quote" },
