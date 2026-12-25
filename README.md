@@ -66,18 +66,18 @@
 🕑 Time Zone: Asia/Ho_Chi_Minh
 
 💬 Programming Languages:
-Other                    3 hrs 56 mins      █████████░░░░░░░░░░░░░░░░  36.60 %
-Markdown                 2 hrs 45 mins      ██████░░░░░░░░░░░░░░░░░░░  25.54 %
-Python                   2 hrs 35 mins      ██████░░░░░░░░░░░░░░░░░░░  23.98 %
-Lua                      33 mins            █░░░░░░░░░░░░░░░░░░░░░░░░   5.16 %
-JSON                     31 mins            █░░░░░░░░░░░░░░░░░░░░░░░░   4.88 %
+Other                    5 hrs 4 mins       ███████████░░░░░░░░░░░░░░  42.34 %
+Markdown                 2 hrs 48 mins      ██████░░░░░░░░░░░░░░░░░░░  23.40 %
+Python                   2 hrs 36 mins      █████░░░░░░░░░░░░░░░░░░░░  21.77 %
+Lua                      33 mins            █░░░░░░░░░░░░░░░░░░░░░░░░   4.65 %
+JSON                     31 mins            █░░░░░░░░░░░░░░░░░░░░░░░░   4.39 %
 
 💻 Operating System:
-Linux                    10 hrs 47 mins     █████████████████████████ 100.00 %
+Linux                    11 hrs 58 mins     █████████████████████████ 100.00 %
 
 ```
 
-Last Updated on 24/12/2026 05:00:23 UTC
+Last Updated on 25/12/2026 04:48:37 UTC
 <!--END_SECTION:waka-->
 
 ---
